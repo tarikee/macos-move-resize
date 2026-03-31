@@ -1,0 +1,22 @@
+[build-system]
+requires = ["setuptools>=64"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "macos-move-resize"
+version = "0.1.0"
+description = "Move and resize macOS windows from anywhere — hold a modifier key and drag"
+readme = "README.md"
+requires-python = ">=3.8"
+license = { text = "MIT" }
+dependencies = [
+    "pyobjc-framework-Quartz>=9.0",
+    "pyobjc-framework-ApplicationServices>=9.0",
+]
+
+[project.scripts]
+macos-move-resize = "macos_move_resize.app:main"
+
+[tool.setuptools.packages.find]
+where = ["."]
+include = ["macos_move_resize*"]
